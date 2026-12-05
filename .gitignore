@@ -1,0 +1,44 @@
+# Dependencies and generated application output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local Codex/ChatGPT context and installed skill packages
+.agents/
+sources/
+
+# Reproducible Aiken build cache
+contracts/build/
+
+# Local application database
+/data/
+
+# Private database copies and machine-transfer archives
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.db
+/private-backups/
+ajuri-private-backup*.tar*
+
+# Local presentation exports
+/apresentacao/*.pdf
+!/apresentacao/Ajuri.pdf
+!/apresentacao/Roteiro-Ajuri.pdf
+/apresentacao/*.pptx
+
+# Standalone slide build
+/apresentacao/Ajuri.html
+
+# Ambiente Python opcional para exportar a apresentação
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,91 @@
+/* Shared sizing rules: keep scrollable data local, never clip the whole page. */
+:is(.discovery-shell,.app-shell,.aj-page) :is(main,section,article,aside,form,fieldset) { min-width:0; }
+:is(.public-campaign-layout,.campaign-command-grid,.campaign-details-grid,.finance-grid,.overview-columns,.governance-grid,.search-results,.vault-header)>* { min-width:0; }
+:is(.discovery-shell,.app-shell,.aj-page) img { max-width:100%; }
+:is(.panel-top,.record-dialog-heading,.support-stats,.campaign-goal-values,.budget-total) { flex-wrap:wrap; }
+:is(.page,.profile-page,.cardano-page) :is(.button,.subtle-link) { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+:is(.page,.profile-page,.cardano-page) :is(h1,h2,h3,p,summary) { overflow-wrap:break-word; }
+:is(.library-cover,.search-result-content,.page-header-copy,.overview-feature-main,.overview-feature-aside,.cardano-review,.cardano-history li,.wallet-chooser) { min-width:0; }
+.library-cover :is(strong,span) { max-width:100%; overflow-wrap:anywhere; }
+.table-wrap { max-width:100%; min-width:0; overflow-x:auto; overscroll-behavior-inline:contain; }
+.table-wrap:focus-visible { outline:2px solid var(--aj-forest); outline-offset:3px; }
+.table-wrap table { min-width:500px; }
+:is(.profile-wallet,.service-panel,.vault,.proof-record-body,.cardano-review) :is(code,pre) { max-width:100%; }
+:is(.profile-wallet,.service-panel,.vault,.proof-record-body,.cardano-review) code { overflow-wrap:anywhere; }
+.record-dialog { max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); overflow-y:auto; }
+.record-dialog .record-form { min-width:0; }
+.record-dialog-heading>div { min-width:0; flex:1; }
+.dialog-close { flex-shrink:0; }
+.record-dialog :is(input,textarea,select),.account-form :is(input,textarea,select) { max-width:100%; min-width:0; }
+.discovery-header nav { min-width:0; flex-wrap:wrap; }
+.workspace-tabs>a { min-width:0; overflow-wrap:anywhere; }
+:is(.cardano-actions,.vault-actions,.account-wallet-actions) :is(button,a) { max-width:100%; overflow-wrap:anywhere; }
+@media(max-width:900px) {
+ .app-shell .finance-grid { grid-template-columns:minmax(0,1fr); }
+ .proof-intro { grid-template-columns:minmax(0,1fr); }
+ .proof-intro img { justify-self:start; width:min(100%,220px); }
+ .aj-page .aj-section-heading { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:620px) {
+ .discovery-header { gap:12px; }
+ .discovery-header nav { justify-content:flex-end; }
+ .app-shell .page .panel,.app-shell .campaign-management .panel { padding:20px; }
+ .app-shell .page .metric strong { font-size:clamp(28px,8vw,42px); overflow-wrap:anywhere; }
+ .app-shell .panel-top { align-items:flex-start; gap:12px; }
+ .app-shell .panel-top>.subtle-link { min-height:44px; }
+ .record-dialog .record-form { padding:20px; }
+ .record-dialog-heading { align-items:flex-start; }
+ .record-dialog-actions .button { flex:1 1 120px; justify-content:center; }
+ .campaign-header-actions { width:100%; }
+ .campaign-header-actions .button { flex:1 1 150px; justify-content:center; }
+ .finance-record-actions { width:100%; }
+ .finance-record-actions>.button { flex:1 1 150px; justify-content:center; }
+ .public-campaign-heading { min-width:0; }
+ .vault-header h2 { font-size:clamp(32px,9vw,52px); }
+ .vault-control:not(:empty),.vault-outcome { padding:14px; }
+ .vault-ledger { padding:18px; }
+ .cardano-history li { min-width:0; }
+ .cardano-address { overflow-wrap:anywhere; }
+ .account-wallet-actions>.button { flex:1 1 150px; justify-content:center; }
+ .wallet-choices>.button { flex:1 1 130px; justify-content:center; }
+}
+
+/* Nested campaign setup panels respond to their own width, not the viewport. */
+.vault { container-type:inline-size; }
+.vault-header>*,.vault-balance,.vault-step-copy { min-width:0; }
+.vault-balance strong { overflow-wrap:anywhere; }
+@container(max-width:680px) {
+ .vault-header { grid-template-columns:minmax(0,1fr); }
+ .vault-balance { border-inline-start:0; border-top:1px solid #a8b4c4; padding:16px 0 0; }
+ .vault-timeline li { grid-template-columns:34px minmax(0,1fr); row-gap:5px; }
+ .vault-step-status { grid-column:2; }
+}
+.profile-heading>div,.account-form label { min-width:0; }
+.profile-heading p { overflow-wrap:anywhere; }
+.campaign-create :is(select,textarea) { width:100%; }
+.app-shell .finance-cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:900px) {
+ .app-shell .finance-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .app-shell .page .illustrated-header,.app-shell .campaign-management .illustrated-header { grid-template-columns:minmax(0,1fr) minmax(100px,25%); }
+ .app-shell .page .page-header-art { height:160px; }
+}
+@media(max-width:620px) {
+ .app-shell .finance-cards { grid-template-columns:minmax(0,1fr); }
+ .app-shell .page .illustrated-header,.app-shell .campaign-management .illustrated-header { grid-template-columns:minmax(0,1fr); }
+ .aj-page .aj-note { grid-template-columns:auto minmax(0,1fr); }
+ .aj-page .aj-note a { grid-column:1/-1; white-space:normal; }
+}
+@media(max-width:620px) {
+ .public-campaign>.profile-page { width:100%; margin-inline:0; padding:20px; }
+}
+
+/* Open, uncondensed type replaces the old poster scale. */
+.catalogue-intro h1 { font-size:clamp(32px,4.3vw,56px); line-height:1.12; font-weight:600; }
+.library-cover strong { font-size:clamp(30px,3.8vw,48px); line-height:1.12; font-weight:600; }
+.discovery-shell .resource-catalog .search-result h2 { font-size:clamp(24px,2.5vw,32px); line-height:1.2; }
+.app-shell .page .illustrated-header h1,.app-shell .campaign-management .illustrated-header h1 { font-size:clamp(32px,4.2vw,56px); line-height:1.12; }
+.app-shell .page .panel h3 { font-size:clamp(24px,2.5vw,32px); line-height:1.2; }
+:is(.public-campaign-heading,.proof-intro,.account-login,.profile-page) h1,.proof-intro h2,.vault-header h2 { font-size:clamp(30px,4.5vw,52px); line-height:1.15; }
+@media(max-width:620px) {
+ .app-shell .page .panel h3 { font-size:24px; }
+}

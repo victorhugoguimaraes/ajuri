@@ -1,0 +1,69 @@
+.campaign-spending {
+  --spending-paid: #ffb955;
+  --spending-balance: #bad0d1;
+  margin-block: clamp(34px, 6vw, 68px);
+  scroll-margin-top: 24px;
+}
+.campaign-spending-heading { margin-bottom: 20px; }
+.campaign-spending-heading h2 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 42px); }
+.campaign-spending-heading p { margin: 0; color: var(--muted); line-height: 1.55; }
+.campaign-balance {
+  color: #fff;
+  background: #222d2d;
+  padding: clamp(18px, 4vw, 42px);
+}
+.campaign-balance dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1fr));
+  gap: 16px clamp(12px, 4vw, 36px);
+  align-items: end;
+  margin: 0;
+}
+.campaign-balance dt { display: flex; align-items: center; gap: 8px; color: #e3ebea; font-size: 14px; }
+.campaign-balance dd {
+  margin: 6px 0 0;
+  font-size: clamp(18px, 3vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+}
+.campaign-balance-current dd { color: var(--spending-balance); font-size: clamp(29px, 4.8vw, 60px); }
+.campaign-balance-current dt::before, .spending-swatch { content: ""; flex: 0 0 10px; height: 10px; }
+.campaign-balance-current dt::before { background: var(--spending-balance); }
+.spending-swatch-paid { background: var(--spending-paid); }
+.campaign-balance-bar { height: clamp(16px, 3vw, 28px); margin-top: 24px; background: var(--spending-balance); }
+.campaign-balance-bar span { display: block; height: 100%; background: var(--spending-paid); }
+.campaign-balance p { margin: 12px 0 0; color: #e3ebea; font-size: 13px; line-height: 1.5; }
+.campaign-spending-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.campaign-spending-list { border: 1px solid var(--aj-border); padding: clamp(14px, 3vw, 26px); }
+.campaign-spending-paid { border-top: 3px solid var(--spending-paid); }
+.campaign-spending-planned { border-top: 3px solid #819b9e; }
+.campaign-spending-list h3 { margin: 0 0 14px; font-size: clamp(20px, 2.6vw, 26px); }
+.campaign-spending-list ul { list-style: none; margin: 0; padding: 0; }
+.campaign-spending-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  border-top: 1px solid var(--aj-border);
+  padding-block: 14px;
+}
+.campaign-spending-list li:last-child { padding-bottom: 0; }
+.campaign-spending-item { display: flex; align-items: start; gap: 10px; }
+.campaign-spending-item .icon { flex: 0 0 20px; height: 20px; padding: 2px; color: #324644; background: #e6edeb; }
+.campaign-spending-item strong { font-size: 14px; line-height: 1.35; }
+.campaign-spending-item p, .campaign-spending-estimate span { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.campaign-spending-item p { margin: 4px 0 0; }
+.campaign-spending-amount { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.campaign-spending-estimate { display: grid; gap: 4px; align-content: start; text-align: right; }
+@media (max-width: 720px) {
+  .campaign-spending-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .campaign-balance dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .campaign-balance-current { grid-column: 1 / -1; }
+}
+@media (max-width: 360px) {
+  .campaign-spending-list li { grid-template-columns: minmax(0, 1fr); }
+  .campaign-spending-estimate { display: flex; flex-wrap: wrap; align-items: baseline; text-align: left; gap: 4px 8px; }
+  .campaign-spending-list li > :last-child { padding-inline-start: 30px; }
+}

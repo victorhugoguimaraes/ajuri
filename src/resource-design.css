@@ -1,0 +1,37 @@
+:root { --aj-control-radius:8px; --aj-photo-radius:4px; }
+:is(.aj-page,.discovery-shell) :is(a,button,input,select,textarea,summary):focus-visible { outline:3px solid #a34c18; outline-offset:4px; }
+.resource-catalog .catalogue-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding-block:10px 36px; }
+.catalogue-intro h1 { font:700 clamp(42px,5.2vw,72px)/1 var(--aj-display); letter-spacing:-.02em; margin-bottom:16px; }
+.catalogue-intro p { max-width:55ch; font-size:16px; line-height:1.6; margin:0; }
+.resource-catalog .catalogue-intro>.button { min-height:48px; border-radius:var(--aj-control-radius); }
+.discovery-shell .resource-catalog .search-controls { padding:24px 0; border-inline:0; border-radius:0; background:transparent; }
+.resource-catalog .search-categories { gap:8px; margin-top:18px; }
+.resource-catalog .search-categories button { border-radius:6px; min-height:44px; font-size:13px; }
+.resource-catalog .search-count { margin:0; }
+.discovery-shell .resource-catalog .search-results { grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+.discovery-shell .resource-catalog .search-result { border:0; border-radius:0; background:transparent; overflow:visible; }
+.discovery-shell .resource-catalog .search-result-content { padding:20px 0; }
+.discovery-shell .resource-catalog .search-result h2 { font-size:clamp(28px,3vw,38px); margin-top:12px; }
+.discovery-shell .resource-catalog .search-result-image { height:220px; border-radius:var(--aj-photo-radius); }
+.resource-catalog .search-result-image img { filter:none; }
+.library-cover { display:flex; flex-direction:column; justify-content:space-between; gap:26px; width:100%; min-width:0; height:100%; padding:clamp(20px,3vw,30px); color:#f6f7f9; }
+.library-cover>span { font-size:13px; }
+.library-cover strong { font:700 clamp(40px,5vw,62px)/.98 var(--aj-display); letter-spacing:-.02em; }
+.resource-catalog .search-result-foot button { min-height:44px; padding:10px 16px; border:0; border-radius:var(--aj-control-radius); background:var(--aj-forest); color:white; }
+.resource-catalog .search-result-foot a { font-size:12px; line-height:1.6; }
+.resource-catalog .search-empty { border:0; border-block:1px solid var(--aj-border); padding:48px 24px; }
+.resource-catalog .search-empty p { max-width:48ch; margin-inline:auto; }
+.resource-catalog .search-empty button { min-height:44px; border-radius:var(--aj-control-radius); }
+@media(max-width:850px) {
+ .discovery-shell .resource-catalog .search-results { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .resource-catalog .catalogue-intro { align-items:flex-start; flex-direction:column; gap:20px; }
+}
+@media(max-width:620px) {
+ .discovery-shell .resource-catalog .search-results { grid-template-columns:minmax(0,1fr); }
+ .resource-catalog .search-categories { flex-wrap:wrap; }
+}
+
+
+/* Neutral surfaces let the photographs and the toucan carry the color. */
+
+.discovery-shell .resource-catalog .library-image { height:auto; min-height:220px; }

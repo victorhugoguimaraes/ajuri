@@ -1,0 +1,6 @@
+import type { ReactNode } from 'react'
+import { Icon } from './Icon'
+
+export function PageHeader({ eyebrow, title, description, action, illustration }: { eyebrow?: string; title: string; description?: string; action?: ReactNode; illustration?: string }) { return <div className={illustration ? 'page-header illustrated-header' : 'page-header'}><div className="page-header-copy">{eyebrow && <div className="eyebrow">{eyebrow}</div>}<h1>{title}</h1>{description && <p>{description}</p>}{action && <div className="page-header-action">{action}</div>}</div>{illustration && <img className="page-header-art" src={`/assets/3d/ajuri-${illustration}.png`} alt="" width="1254" height="1254" />}</div> }
+export function Metric({ label, value, detail, accent }: { label: string; value: string; detail: string; accent: string }) { return <div className={`metric metric-${accent}`}><div className="metric-label"><span className="metric-dot" />{label}</div><strong>{value}</strong><small>{detail}</small></div> }
+export function Activity({ icon, color, title, meta }: { icon: string; color: string; title: string; meta: string }) { return <div className="activity"><span className={`activity-icon ${color}`}><Icon name={icon} /></span><span><strong>{title}</strong><small>{meta}</small></span><span className="activity-arrow">›</span></div> }

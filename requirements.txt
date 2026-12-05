@@ -1,0 +1,29 @@
+# Ajuri — Projetos Transversais 1, 2º semestre de 2026.
+# Aplicação TypeScript: instalar com bun install --frozen-lockfile.
+# O Bun usa package.json e bun.lock; pip não instala os pacotes abaixo.
+# Runtime testado: Bun 1.4.4, com SQLite incluído.
+# Contratos opcionais: Aiken 1.1.24 (blueprint já incluído).
+# Sistema verificado: Ubuntu 26.04.1 LTS / Bash.
+# Dependências diretas do site e ferramentas (versões testadas):
+# @meshsdk/core 1.9.1
+# @meshsdk/core-cst 1.9.1
+# @nufi/dapp-client-cardano 0.7.1
+# @nufi/dapp-client-core 0.7.1
+# @vitejs/plugin-react 6.1.2
+# react 19.3.1
+# react-dom 19.3.1
+# sharp 0.35.5
+# typescript 7.0.2
+# vite 8.3.5
+# @types/react 19.3.0
+# @types/react-dom 19.3.0
+# bun-types 1.3.11
+# APIs: Blockfrost (chave da rede de testes) e Coinbase (cotação sem chave).
+# Carteira de extensão opcional: Lace/CIP-30 ou MetaMask via NuFi.
+#
+# Somente para exportação opcional dos PDFs, com Python 3.14.4:
+# python -m pip install -r requirements.txt
+# A exportação dos slides também exige Chrome ou Chromium instalado.
+reportlab==4.4.10
+pillow==13.0.0
+charset-normalizer==3.5.3
