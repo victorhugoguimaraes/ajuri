@@ -1,0 +1,243 @@
+/* Shared Ajuri identity, adapted from Straightforward Brand Guidelines.
+   This layer owns visual tokens and components; route files own their layouts. */
+:root {
+ --aj-display:'Rethink Sans',sans-serif;
+ --aj-surface:#fff; --aj-card:#fff; --aj-forest:#101010; --aj-leaf:#e8ebef;
+ --aj-border:#e5e5e5; --aj-radius:0px; --aj-orange:#fa9819; --aj-accent-ink:#a63d00;
+ --aj-mist:#b6c9cf; --aj-rail:212px;
+ --ink:#101010; --muted:#555; --paper:#fff; --line:#e5e5e5;
+ --terracotta:#a63d00; --terracotta-soft:#fff1de; --green:#101010;
+ --blue:#1e3d59; --blue-soft:#e8ebef;
+ color:var(--ink); background:var(--paper);
+}
+:is(.app-shell,.discovery-shell),.app-shell .main-content { background:var(--aj-surface); color:var(--ink); }
+:is(.app-shell,.discovery-shell) :is(h1,h2,h3) { color:var(--ink); font-family:var(--aj-display); font-weight:400; letter-spacing:-.025em; line-height:1.15; }
+:is(.app-shell,.discovery-shell) :is(a,button,input,select,textarea,summary):focus-visible { outline:3px solid var(--aj-accent-ink); outline-offset:4px; }
+:is(.app-shell,.discovery-shell) .button { border-radius:0; box-shadow:none; font-weight:500; text-decoration:none; transition:background-color .15s; }
+:is(.app-shell,.discovery-shell) .button.primary,.vault .button.primary { background:var(--aj-orange); color:var(--ink); border:1px solid transparent; }
+:is(.app-shell,.discovery-shell) .button.primary:hover { background:#ffb452; transform:none; }
+:is(.app-shell,.discovery-shell) .button.secondary { background:#fff; color:var(--ink); border:1px solid #aaa; }
+:is(.app-shell,.discovery-shell) .button.secondary:hover { background:#f3f3f3; }
+:is(.app-shell,.discovery-shell) .button:disabled { opacity:.5; cursor:not-allowed; }
+:is(.app-shell,.discovery-shell) :is(input,select,textarea) { border-radius:0; border-color:#aaa; background:#fff; color:var(--ink); }
+:is(.app-shell,.discovery-shell) .account-entry { border-radius:0; background:#fff; color:var(--ink); border:1px solid var(--ink); font-size:12px; font-weight:500; }
+:is(.app-shell,.discovery-shell) .account-entry:hover { background:#f3f3f3; }
+.account-avatar { background:var(--aj-mist); color:var(--ink); }
+.account-menu-panel { border-radius:0; box-shadow:0 8px 20px #00000014; }
+.account-menu .account-menu-panel>:is(a,button) { border-radius:0; font-weight:400; }
+.account-switch { border-radius:0; }
+.account-switch button { border-radius:0; }
+.account-switch button[aria-selected='true'] { background:var(--aj-mist); color:var(--ink); }
+.account-login { border-radius:0; }
+.account-login h1,.profile-page h1 { font-weight:400; }
+.profile-page,.wallet-chooser { border-radius:0; }
+.profile-heading .account-avatar { border-radius:50%; }
+.discovery-shell .account-form>.button,.app-shell .account-form>.button { border-radius:0; }
+.account-form input,.campaign-create :is(select,textarea) { border-radius:0; border-color:#aaa; }
+.account-password { border-color:var(--aj-border); }
+/* Navigation follows the same rail as the landing above 1100px. */
+.app-shell { display:block; }
+.app-shell .main-content { width:calc(100% - var(--aj-rail)); margin-left:var(--aj-rail); min-height:100vh; }
+.workspace-navigation { position:fixed; inset:0 auto 0 0; width:var(--aj-rail); display:flex; flex-direction:column; border:0; border-right:1px solid var(--aj-border); background:#fff; color:var(--ink); z-index:20; }
+.workspace-navigation .workspace-masthead { display:contents; }
+.workspace-identity { display:flex; flex-direction:column; align-items:stretch; gap:0; }
+.workspace-logo { padding:28px 24px; border-bottom:1px solid var(--aj-border); }
+.workspace-logo>.ajuri-signature { color:var(--ink); }
+.workspace-community { padding:24px; border:0; }
+.workspace-community span { color:#555; font-size:11px; }
+.workspace-community strong { font-size:14px; font-weight:400; }
+.workspace-navigation .workspace-nav-row { order:2; display:block; margin:0; padding:0 16px; min-height:0; width:100%; border:0; }
+.workspace-tabs { display:flex; flex-direction:column; gap:4px; width:100%; }
+.workspace-tabs>a { display:flex; flex-direction:row; justify-content:flex-start; min-height:44px; padding:10px 8px; gap:12px; font-size:14px; font-weight:400; color:var(--ink); border:0; margin:0; }
+.workspace-tabs>a[aria-current='page'] { background:#fff1de; color:var(--ink); font-weight:500; box-shadow:inset 3px 0 var(--aj-orange); }
+.workspace-tabs>a:hover { background:#f3f3f3; text-decoration:none; }
+.workspace-tabs .icon { width:16px; height:16px; }
+.workspace-account { order:3; margin-top:auto; border-top:1px solid var(--aj-border); padding:16px; display:flex; flex-direction:column; align-items:stretch; gap:16px; }
+.workspace-explore { border:0; padding:10px 8px; border-radius:0; font-size:13px; font-weight:400; }
+.workspace-account .account-menu-panel { inset-inline-start:0; inset-inline-end:auto; inset-block-start:auto; inset-block-end:calc(100% + 8px); }
+.discovery-header { position:fixed; inset:0 auto 0 0; width:var(--aj-rail); display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; gap:0; padding:0; margin:0; border:0; border-right:1px solid var(--aj-border); background:#fff; z-index:20; }
+.discovery-brand { display:flex; align-items:center; min-height:96px; padding:24px; border-bottom:1px solid var(--aj-border); }
+.discovery-header nav { display:flex; flex:1; min-height:0; flex-direction:column; align-items:stretch; gap:8px; padding:28px 16px 16px; }
+.discovery-header nav>a { display:flex; flex-shrink:0; align-items:center; min-height:48px; padding:12px 10px; border:0; border-radius:0; color:var(--ink); font-size:14px; font-weight:400; line-height:1.5; overflow-wrap:anywhere; }
+.discovery-header nav>a[aria-current='page'] { border:0; background:#fff1de; box-shadow:inset 3px 0 var(--aj-orange); }
+.discovery-account { margin-top:auto; padding-top:16px; border-top:1px solid var(--aj-border); }
+.discovery-account .account-menu { margin-top:0; }
+.discovery-account .account-menu>summary { padding:4px; min-height:52px; }
+.discovery-account .account-menu-panel { inset-inline-start:0; inset-inline-end:auto; inset-block-start:auto; inset-block-end:calc(100% + 8px); width:min(264px,calc(100vw - 32px)); max-height:min(420px,calc(100dvh - 110px)); }
+.discovery-shell>main,.discovery-shell>.discovery-footer { margin-left:var(--aj-rail); }
+.discovery-footer { background:#fff; color:#555; }
+/* Titles and information panels use the reference's straight grid. */
+.app-shell .page .illustrated-header,.app-shell .campaign-management .illustrated-header { background:#fff; border-radius:0; padding:0 0 32px; border-bottom:1px solid var(--aj-border); }
+.app-shell .page .illustrated-header h1,.app-shell .campaign-management .illustrated-header h1 { font-size:clamp(36px,4.2vw,60px); font-weight:400; line-height:1.08; color:var(--ink); }
+.app-shell .illustrated-header .eyebrow { color:#555; font-weight:400; }
+.app-shell .illustrated-header p { color:#555; }
+.app-shell .page .page-header-art { max-height:220px; }
+.app-shell .page .panel,.app-shell .campaign-management .panel { background:#fff; border-color:var(--aj-border); border-radius:0; }
+.app-shell .page .panel h3 { font-size:clamp(24px,2.5vw,32px); font-weight:400; line-height:1.2; color:var(--ink); }
+.app-shell .page .panel p { color:#555; }
+.app-shell .page .metric { border-radius:0; background:#fff; border-color:var(--aj-border); }
+.app-shell .page .metric strong { font-size:clamp(28px,3vw,42px); font-weight:400; color:var(--ink); font-variant-numeric:tabular-nums; }
+.metric-yellow .metric-dot { background:var(--aj-orange); }
+.app-shell .page .metric :is(.metric-label,small) { color:#555; }
+.app-shell .page :is(.campaign-percent,.proposal-result,.trust-strip,.governance-banner,.overview-feature,.overview-feature-aside,.overview-note,.overview-task-list,.overview-ledger>div,.overview-ledger>div+div) { border-radius:0; }
+.app-shell .page :is(.governance-banner,.trust-strip) { background:#e8ebef; border-color:var(--aj-border); }
+.overview-feature-main { border:0; }
+.overview-feature-main h2 { font-weight:400; line-height:1.1; }
+.overview-feature-main p,.overview-note p { color:#555; }
+.overview-feature-aside { background:var(--aj-mist); min-width:0; }
+.overview-feature-aside :is(strong,span,small,p) { color:var(--ink); }
+.overview-feature-aside strong,.overview-ledger strong { font-size:clamp(28px,3.3vw,42px); font-weight:400; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.overview-note { background:#e8ebef; }
+.overview-note h2 { font-family:'Hedvig Letters Serif',serif; font-weight:400; }
+.app-shell :is(.progress-track,.overview-bar) { background:#e8ebef; border-radius:0; }
+.app-shell :is(.progress-track,.overview-bar) span { background:var(--aj-orange); border-radius:0; }
+.app-shell .page :is(th,td) { border-color:var(--aj-border); color:#444; }
+.app-shell .page th { font-weight:500; }
+.app-shell .page .status-label,.app-shell .page .tag { border-radius:3px; }
+.record-dialog,.record-dialog .record-form,.record-dialog .record-form :is(input,textarea) { border-radius:0; }
+.app-shell .record-dialog h3 { font-weight:400; }
+.record-dialog::backdrop { background:#0008; }
+/* Catalogue and public campaigns. */
+.catalogue-intro h1,.catalogue-heading h1,.cardano-heading h1 { color:var(--ink); font-weight:400; line-height:1.08; }
+.discovery-shell .resource-catalog .catalogue-intro>.button { border-radius:0; }
+.discovery-shell .resource-catalog .search-field input { background:#fff; border-color:#aaa; color:var(--ink); }
+.search-field span,.search-result-meta { color:#555; font-weight:400; }
+.resource-catalog .search-categories button { border-radius:0; border-color:#aaa; color:var(--ink); }
+.resource-catalog .search-categories button.selected { background:var(--aj-orange); color:var(--ink); border-color:var(--aj-orange); }
+.discovery-shell .resource-catalog .search-result-image { border-radius:0; }
+.library-cover,.library-cover>span { color:var(--ink); }
+.library-cover strong { font-weight:400; }
+.discovery-shell .resource-catalog .search-result h2 { font-weight:400; color:var(--ink); line-height:1.15; }
+.resource-catalog .search-result-foot button { border-radius:0; background:var(--aj-orange); color:var(--ink); font-weight:500; }
+.resource-catalog .search-result-foot a { color:var(--ink); font-weight:400; }
+.public-campaign-heading h1 { font-weight:400; color:var(--ink); line-height:1.08; }
+.public-support { border-radius:0; background:#fff; border-color:var(--aj-border); }
+.public-support>strong { font-weight:400; color:var(--ink); }
+.public-support progress { accent-color:var(--aj-orange); }
+.public-support progress::-webkit-progress-bar { background:#e8ebef; }
+.public-support progress::-webkit-progress-value { background:var(--aj-orange); }
+.public-support progress::-moz-progress-bar { background:var(--aj-orange); }
+.campaign-story h2 { font-weight:400; }
+/* Wallet and publication panels retain semantic success/error feedback. */
+.vault,.proof-intro,.proof-library,.proof-record-body,.proof-record-body pre,.vault-control:not(:empty),.vault-outcome,.cardano-next,.cardano-guide,.cardano-history,.cardano-connect { border-radius:0; }
+.vault-header { background:var(--aj-mist); color:var(--ink); }
+.vault-header h2 { font-weight:400; }
+.vault-balance :is(strong,small) { color:var(--ink); font-weight:400; }
+.vault-balance { border-color:#83999f; }
+.vault :is(h3,.vault-control h3) { font-weight:400; }
+.vault-timeline [data-progress='current'] .vault-marker { background:var(--aj-orange); border-color:var(--aj-orange); }
+.proof-intro { background:var(--aj-mist); color:var(--ink); }
+.proof-intro h2,.proof-tally { color:var(--ink); font-weight:400; }
+.proof-library,.proof-record-body pre { background:#e8ebef; }
+.proof-actions button { border-radius:0; background:#e8ebef; color:var(--ink); font-weight:500; }
+.cardano-next-header { background:var(--aj-mist); color:var(--ink); }
+.cardano-network { color:#555; }
+@media(max-width:1100px) {
+ .app-shell .main-content,.discovery-shell>main,.discovery-shell>.discovery-footer { margin-left:0; }
+ .app-shell .main-content { width:100%; }
+ .workspace-navigation { position:relative; width:auto; border-right:0; border-bottom:1px solid var(--aj-border); }
+ .workspace-navigation .workspace-masthead { display:flex; padding:20px var(--aj-page-gutter); min-height:84px; }
+ .workspace-identity { flex-direction:row; align-items:center; gap:24px; }
+ .workspace-logo { padding:0; border:0; }
+ .workspace-community { padding:0; }
+ .workspace-account { margin:0; padding:0; border:0; flex-direction:row; align-items:center; gap:16px; }
+ .workspace-explore { padding:10px 0; }
+ .workspace-navigation .workspace-nav-row { padding-inline:var(--aj-page-gutter); border-top:1px solid var(--aj-border); }
+ .workspace-tabs { flex-direction:row; flex-wrap:wrap; gap:0 24px; }
+ .workspace-tabs>a { padding:16px 0; }
+ .workspace-tabs>a[aria-current='page'] { background:none; box-shadow:inset 0 -3px var(--aj-orange); }
+ .workspace-account .account-menu-panel { inset-inline-start:auto; inset-inline-end:0; inset-block-start:calc(100% + 8px); inset-block-end:auto; }
+ .discovery-header { position:relative; width:auto; flex-direction:row; align-items:center; justify-content:space-between; padding:20px var(--aj-page-gutter); border-right:0; border-bottom:1px solid var(--aj-border); gap:24px; }
+ .discovery-brand { min-height:44px; padding:0; border:0; }
+ .discovery-header nav { flex-direction:row; align-items:center; justify-content:flex-end; flex-wrap:wrap; padding:0; gap:8px 16px; }
+ .discovery-header nav>a { font-size:13px; }
+ .discovery-header nav>a[aria-current='page'] { background:none; box-shadow:inset 0 -2px var(--aj-orange); }
+ .discovery-header nav>a:last-child,.discovery-header .account-menu { margin-top:0; }
+ .discovery-account { margin-top:0; padding-top:0; border-top:0; }
+ .discovery-account .account-menu-panel { inset-inline-start:auto; inset-inline-end:0; inset-block-start:calc(100% + 8px); inset-block-end:auto; }
+}
+@media(max-width:700px) {
+ .workspace-navigation .workspace-masthead { flex-wrap:wrap; gap:16px; }
+ .workspace-identity { flex:1 1 auto; }
+ .workspace-account { width:100%; justify-content:space-between; }
+ .workspace-tabs { gap:0 16px; }
+ .workspace-tabs>a { font-size:12px; gap:8px; }
+ .discovery-header { flex-wrap:wrap; gap:16px; }
+ .discovery-header nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); flex-basis:100%; width:100%; justify-content:flex-start; gap:8px 12px; }
+ .discovery-header nav>a { justify-content:center; min-width:0; font-size:13px; padding:10px; text-align:center; }
+ .discovery-account { grid-column:1/-1; padding-top:12px; border-top:1px solid var(--aj-border); }
+}
+@media(max-width:620px) {
+ .app-shell .page .illustrated-header,.app-shell .campaign-management .illustrated-header { padding:0 0 24px; }
+ .app-shell .page .page-header-art { height:140px; max-width:180px; justify-self:start; }
+ .app-shell .page .illustrated-header h1,.app-shell .campaign-management .illustrated-header h1 { font-size:36px; }
+ .app-shell .page .panel h3 { font-size:24px; }
+ .workspace-tabs { display:flex; }
+ .workspace-tabs>a { min-height:48px; }
+ .public-campaign-heading h1 { font-size:38px; }
+ .vault-header h2 { font-size:32px; }
+}
+
+/* Branded wallet choices share one component across account, cofre and publications. */
+.wallet-chooser>h3 { margin:0 0 12px; font-size:24px; font-weight:400; }
+.wallet-brands { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-block:24px; }
+.wallet-brand-option { display:flex; align-items:center; gap:16px; min-height:88px; padding:16px; border:1px solid #aaa; background:#fff; color:var(--ink); text-align:left; font:inherit; }
+.wallet-brand-option:hover:not(:disabled) { background:#fff1de; border-color:var(--aj-accent-ink); }
+.wallet-brand-option:disabled { opacity:.5; cursor:wait; }
+.wallet-brand-option img { width:40px; height:40px; flex:0 0 40px; object-fit:contain; }
+.wallet-brand-option>span { min-width:0; }
+.wallet-brand-option strong { display:block; font-size:15px; line-height:1.4; font-weight:500; }
+.wallet-brand-option small { display:block; color:#555; font-size:12px; line-height:1.5; margin-top:4px; }
+.wallet-install { padding:16px; background:var(--aj-leaf); margin-bottom:20px; }
+.wallet-install h4 { margin:0; font-size:16px; }
+.wallet-install ol { padding-inline-start:20px; max-width:65ch; font-size:14px; line-height:1.65; }
+.wallet-install li+li { margin-top:6px; }
+.wallet-install .button { white-space:normal; }
+.wallet-chooser .wallet-refresh { display:block; margin:0 0 12px; padding-left:0; }
+@media(max-width:760px) { .wallet-brands { grid-template-columns:minmax(0,1fr); } }
+
+/* When the public header wraps, anchor its menu to the header, not the small avatar. */
+@media(max-width:700px) {
+ .discovery-header .account-menu { position:relative; }
+ .discovery-account .account-menu-panel { inset-inline-start:0; inset-inline-end:auto; inset-block-start:auto; inset-block-end:calc(100% + 8px); width:min(264px,calc(100vw - 40px)); max-height:130px; }
+}
+
+/* Browsing and management use the rail; account and campaign pages use a top bar. */
+.discovery-top-navigation>.discovery-header {
+ position:relative;
+ inset:auto;
+ width:100%;
+ display:flex;
+ flex-direction:row;
+ align-items:center;
+ justify-content:space-between;
+ gap:16px 24px;
+ padding:16px var(--aj-page-gutter);
+ border-right:0;
+ border-bottom:1px solid var(--aj-border);
+}
+.discovery-top-navigation .discovery-brand { min-height:44px; padding:0; border:0; }
+.discovery-top-navigation .discovery-header nav {
+ flex:0 1 auto;
+ flex-direction:row;
+ align-items:center;
+ justify-content:flex-end;
+ flex-wrap:wrap;
+ gap:8px 16px;
+ padding:0;
+}
+.discovery-top-navigation .discovery-account { margin:0; padding:0; border:0; }
+.discovery-top-navigation .account-menu-panel {
+ inset-block-start:calc(100% + 8px);
+ inset-block-end:auto;
+ inset-inline-start:auto;
+ inset-inline-end:0;
+ max-height:min(420px,calc(100dvh - 180px));
+}
+.discovery-top-navigation>main,.discovery-top-navigation>.discovery-footer { margin-left:0; }
+@media(max-width:700px) {
+ .discovery-top-navigation>.discovery-header { flex-wrap:wrap; }
+ .discovery-top-navigation .discovery-header nav { display:flex; width:auto; flex:1 1 100%; justify-content:space-between; }
+ .discovery-top-navigation .discovery-account { flex:0 0 auto; }
+ .discovery-top-navigation .discovery-header nav>a { font-size:12px; padding:8px 4px; flex:1 1 100px; }
+}

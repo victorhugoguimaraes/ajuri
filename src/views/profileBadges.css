@@ -1,0 +1,33 @@
+.badge-collection {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 18px 0;
+  padding: 0;
+}
+.badge-collection li {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--aj-border);
+}
+.badge-collection p { margin: 0; color: var(--muted); font-size: 13px; }
+.badge-collection small, .badge-inbox li small { color: #3b514b; font-size: 12px; }
+.profile-badge-art { display: block; width: 60px; height: 60px; flex: 0 0 auto; }
+.badge-inbox { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--aj-border); scroll-margin-top: 20px; }
+.badge-inbox-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.badge-inbox-heading h2 { margin: 0; font-size: 26px; }
+.badge-inbox ul { list-style: none; padding: 0; margin: 14px 0 0; }
+.badge-inbox li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px; border-top: 1px solid var(--aj-border); }
+.badge-inbox li[data-unread='true'] { background: #f5f0e7; }
+.badge-inbox li .profile-badge-art { width: 42px; height: 42px; }
+.badge-inbox li span { display: block; font-size: 13px; }
+.account-notification-count { background: var(--aj-orange); color: var(--ink); min-width: 22px; padding: 2px 5px; font-size: 11px; text-align: center; }
+@media(max-width:480px) {
+  .badge-collection { grid-template-columns: minmax(0, 1fr); }
+  .badge-collection li { grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: none; }
+  .badge-collection .profile-badge-art { grid-row: span 3; width: 44px; height: 44px; }
+}
